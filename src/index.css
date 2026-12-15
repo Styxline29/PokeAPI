@@ -1,0 +1,352 @@
+/* Configuration générale */
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f1f5f9;
+  background-color: #0f172a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+}
+
+/* Titres */
+h1 {
+  font-size: 36px;
+  margin: 24px 0;
+  color: #f8fafc;
+  text-transform: capitalize;
+}
+
+h2 {
+  font-size: 24px;
+  text-transform: capitalize;
+}
+
+p {
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+/* Liens */
+a {
+  color: #facc15;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  color: #fde047;
+}
+
+/* Boutons */
+button {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #b91c1c;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background-color: #334155;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Champs de recherche */
+input {
+  background-color: #1e293b;
+  color: white;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 16px;
+  max-width: 100%;
+}
+
+input:focus {
+  outline: 2px solid #facc15;
+}
+
+/* Adaptation mobile */
+@media (max-width: 600px) {
+  #root {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+
+/* Barre de navigation */
+.header {
+  background-color: #1e293b;
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  color: #facc15;
+  margin: 0 0 20px;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.navigation a {
+  background-color: #334155;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.navigation a:hover {
+  background-color: #475569;
+}
+
+.navigation a.active {
+  background-color: #dc2626;
+}
+
+/* Fiche Pokémon */
+
+.pokemon-card {
+    position: relative;
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #1e293b;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.pokemon-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+.pokemon-card h1 {
+    text-transform: capitalize;
+    margin: 15px 0;
+}
+
+.pokemon-card .pokemon-image {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.pokemon-types {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.pokemon-type {
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-transform: capitalize;
+    background: #64748b;
+    color: white;
+}
+
+.pokemon-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.pokemon-info > div {
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.pokemon-info p {
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.pokemon-card button {
+    width: 100%;
+}
+
+/* Couleurs des types Pokémon */
+
+.pokemon-type.fire { background: #ea580c; }
+.pokemon-type.water { background: #2563eb; }
+.pokemon-type.grass { background: #16a34a; }
+.pokemon-type.electric { background: #facc15; color: #111827; }
+.pokemon-type.psychic { background: #db2777; }
+.pokemon-type.ice { background: #0891b2; }
+.pokemon-type.dragon { background: #7c3aed; }
+.pokemon-type.dark { background: #374151; }
+.pokemon-type.fairy { background: #ec4899; }
+.pokemon-type.normal { background: #6b7280; }
+.pokemon-type.fighting { background: #b91c1c; }
+.pokemon-type.flying { background: #6366f1; }
+.pokemon-type.poison { background: #9333ea; }
+.pokemon-type.ground { background: #a16207; }
+.pokemon-type.rock { background: #78716c; }
+.pokemon-type.bug { background: #65a30d; }
+.pokemon-type.ghost { background: #581c87; }
+.pokemon-type.steel { background: #64748b; }
+
+
+/* Page Mon équipe */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.team-card {
+    position: relative;
+    background: #1e293b;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-number {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #94a3b8;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.team-card h2 {
+    text-transform: capitalize;
+    margin-top: 15px;
+}
+
+.team-card img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.team-card button {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Tablette */
+@media (max-width: 900px) {
+    .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Smartphone */
+@media (max-width: 600px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Page de recherche */
+
+.search-card {
+    background: #1e293b;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.search-description {
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.search-form button {
+    padding: 14px 24px;
+}
+
+/* Version mobile */
+
+@media (max-width: 600px) {
+    .search-card {
+        padding: 24px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form input,
+    .search-form button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
